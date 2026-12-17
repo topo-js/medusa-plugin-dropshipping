@@ -1,0 +1,146 @@
+{
+  "topojsDropshipping": {
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "yes": "Sí",
+    "no": "No",
+    "suppliers": {
+      "menu": "Proveedores",
+      "title": "Proveedores",
+      "subtitle": "Proveedores que envían tus productos directamente a tus clientes.",
+      "search": "Buscar proveedores",
+      "create": "Crear proveedor",
+      "createHint": "Cada proveedor tiene su propia ubicación de stock, donde se sincroniza su stock.",
+      "edit": "Editar proveedor",
+      "empty": "Aún no hay proveedores",
+      "noResults": "Ningún proveedor coincide con la búsqueda"
+    },
+    "supplierOrders": {
+      "menu": "Pedidos a proveedor",
+      "title": "Pedidos a proveedor",
+      "subtitle": "Líneas que cada proveedor tiene que enviar, separadas de tus pedidos.",
+      "detailTitle": "{{supplier}} · pedido #{{order}}",
+      "empty": "Aún no hay pedidos a proveedor",
+      "noResults": "Ningún pedido a proveedor coincide con los filtros",
+      "noItems": "Sin artículos",
+      "itemCount_one": "{{count}} artículo",
+      "itemCount_other": "{{count}} artículos"
+    },
+    "offers": {
+      "title": "Productos",
+      "subtitle": "Variantes que vende este proveedor, con su referencia y su coste.",
+      "search": "Buscar por referencia",
+      "empty": "Este proveedor aún no vende ningún producto",
+      "noResults": "Ningún producto coincide con la búsqueda",
+      "add": "Añadir proveedor",
+      "productTitle": "Proveedores",
+      "productSubtitle": "Quién vende cada variante, a qué coste y con qué stock.",
+      "productEmpty": "Ningún proveedor vende aún este producto.",
+      "removePrompt": {
+        "title": "¿Quitar el producto del proveedor?",
+        "description": "La variante dejará de estar vinculada a la referencia {{ref}} del proveedor."
+      }
+    },
+    "categories": {
+      "title": "Categorías de proveedor",
+      "subtitle": "Categorías de proveedor cuyos productos entran en esta categoría al importar.",
+      "add": "Añadir correspondencia",
+      "removePrompt": {
+        "title": "¿Quitar la correspondencia?",
+        "description": "Los productos de {{name}} dejarán de importarse en esta categoría."
+      }
+    },
+    "ship": {
+      "title": "Marcar como enviado",
+      "hint": "Crea el fulfillment y el envío de estos artículos desde la ubicación del proveedor."
+    },
+    "status": {
+      "pending": "Pendiente",
+      "sent": "Enviado al proveedor",
+      "confirmed": "Confirmado",
+      "shipped": "Enviado",
+      "failed": "Error",
+      "canceled": "Cancelado"
+    },
+    "fields": {
+      "name": "Nombre",
+      "handle": "Handle",
+      "handleHint": "Si lo dejas vacío, se genera a partir del nombre.",
+      "email": "Email",
+      "emailHint": "Adonde se envían los nuevos pedidos a proveedor.",
+      "isActive": "Activo",
+      "isActiveHint": "Los proveedores inactivos no reciben pedidos nuevos.",
+      "stockLocation": "Ubicación de stock",
+      "externalId": "Referencia del proveedor",
+      "externalIdHint": "La referencia del producto en el catálogo del proveedor.",
+      "costAmount": "Coste",
+      "currency": "Moneda",
+      "available": "Disponible",
+      "syncedAt": "Última sincronización",
+      "product": "Producto",
+      "variant": "Variante",
+      "supplier": "Proveedor",
+      "order": "Pedido",
+      "status": "Estado",
+      "items": "Artículos",
+      "cost": "Coste",
+      "unitCost": "Coste unitario",
+      "quantity": "Cantidad",
+      "total": "Total",
+      "margin": "Margen",
+      "stock": "Stock",
+      "createdAt": "Creado",
+      "sentAt": "Enviado al proveedor",
+      "shippedAt": "Enviado",
+      "attempts": "Intentos de envío",
+      "supplierReference": "Referencia del pedido en el proveedor",
+      "trackingNumber": "Número de seguimiento",
+      "trackingUrl": "URL de seguimiento",
+      "notifyCustomer": "Avisar al cliente",
+      "notifyCustomerHint": "Envía al cliente la notificación de envío.",
+      "supplierCategoryId": "ID de la categoría del proveedor",
+      "supplierCategoryName": "Nombre de la categoría del proveedor"
+    },
+    "actions": {
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "back": "Volver",
+      "remove": "Quitar",
+      "send": "Enviar al proveedor",
+      "resend": "Volver a enviar",
+      "markConfirmed": "Marcar como confirmado",
+      "markShipped": "Marcar como enviado",
+      "cancelOrder": "Cancelar pedido a proveedor"
+    },
+    "deletePrompt": {
+      "title": "¿Eliminar {{name}}?",
+      "description": "Sus productos se desvinculan. Su ubicación de stock se mantiene.",
+      "confirm": "Eliminar"
+    },
+    "cancelPrompt": {
+      "title": "¿Cancelar el pedido a proveedor?",
+      "description": "Solo se cancela el pedido al proveedor, no el pedido del cliente.",
+      "confirm": "Cancelar pedido a proveedor"
+    },
+    "toast": {
+      "saved": "Guardado",
+      "deleted": "Eliminado",
+      "sent": "Enviado al proveedor",
+      "shipped": "Marcado como enviado",
+      "saveFailed": "No se pudo guardar: {{message}}",
+      "deleteFailed": "No se pudo eliminar: {{message}}",
+      "sendFailed": "No se pudo enviar: {{message}}",
+      "loadFailed": "No se pudo cargar: {{message}}"
+    },
+    "errors": {
+      "nameRequired": "Introduce un nombre",
+      "handle": "Usa solo minúsculas, números y guiones",
+      "email": "Introduce un email válido",
+      "url": "Introduce una URL válida",
+      "amount": "Introduce un importe de 0 o más",
+      "supplierRequired": "Elige un proveedor",
+      "variantRequired": "Elige una variante",
+      "externalIdRequired": "Introduce la referencia del proveedor"
+    }
+  }
+}

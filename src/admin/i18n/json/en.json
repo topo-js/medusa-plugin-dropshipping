@@ -1,0 +1,146 @@
+{
+  "topojsDropshipping": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "yes": "Yes",
+    "no": "No",
+    "suppliers": {
+      "menu": "Suppliers",
+      "title": "Suppliers",
+      "subtitle": "Suppliers that ship your products straight to your customers.",
+      "search": "Search suppliers",
+      "create": "Create supplier",
+      "createHint": "Each supplier gets its own stock location, where its stock is synced.",
+      "edit": "Edit supplier",
+      "empty": "No suppliers yet",
+      "noResults": "No suppliers match the search"
+    },
+    "supplierOrders": {
+      "menu": "Supplier orders",
+      "title": "Supplier orders",
+      "subtitle": "Order lines each supplier has to ship, split from your orders.",
+      "detailTitle": "{{supplier}} · order #{{order}}",
+      "empty": "No supplier orders yet",
+      "noResults": "No supplier orders match the filters",
+      "noItems": "No items",
+      "itemCount_one": "{{count}} item",
+      "itemCount_other": "{{count}} items"
+    },
+    "offers": {
+      "title": "Products",
+      "subtitle": "Product variants this supplier sells, with their reference and cost.",
+      "search": "Search by reference",
+      "empty": "This supplier does not sell any product yet",
+      "noResults": "No products match the search",
+      "add": "Add supplier",
+      "productTitle": "Suppliers",
+      "productSubtitle": "Who sells each variant, at what cost and with what stock.",
+      "productEmpty": "No supplier sells this product yet.",
+      "removePrompt": {
+        "title": "Remove product from supplier?",
+        "description": "The variant will no longer be linked to the supplier reference {{ref}}."
+      }
+    },
+    "categories": {
+      "title": "Supplier categories",
+      "subtitle": "Supplier categories whose products go into this category on import.",
+      "add": "Add mapping",
+      "removePrompt": {
+        "title": "Remove mapping?",
+        "description": "Products of {{name}} will no longer be imported into this category."
+      }
+    },
+    "ship": {
+      "title": "Mark as shipped",
+      "hint": "Creates the fulfillment and shipment of these items from the supplier's location."
+    },
+    "status": {
+      "pending": "Pending",
+      "sent": "Sent",
+      "confirmed": "Confirmed",
+      "shipped": "Shipped",
+      "failed": "Failed",
+      "canceled": "Canceled"
+    },
+    "fields": {
+      "name": "Name",
+      "handle": "Handle",
+      "handleHint": "Left empty, it is generated from the name.",
+      "email": "Email",
+      "emailHint": "Where new supplier orders are sent.",
+      "isActive": "Active",
+      "isActiveHint": "Inactive suppliers get no new orders.",
+      "stockLocation": "Stock location",
+      "externalId": "Supplier reference",
+      "externalIdHint": "The product's reference in the supplier's catalog.",
+      "costAmount": "Cost",
+      "currency": "Currency",
+      "available": "Available",
+      "syncedAt": "Last sync",
+      "product": "Product",
+      "variant": "Variant",
+      "supplier": "Supplier",
+      "order": "Order",
+      "status": "Status",
+      "items": "Items",
+      "cost": "Cost",
+      "unitCost": "Unit cost",
+      "quantity": "Quantity",
+      "total": "Total",
+      "margin": "Margin",
+      "stock": "Stock",
+      "createdAt": "Created",
+      "sentAt": "Sent",
+      "shippedAt": "Shipped",
+      "attempts": "Send attempts",
+      "supplierReference": "Supplier order reference",
+      "trackingNumber": "Tracking number",
+      "trackingUrl": "Tracking URL",
+      "notifyCustomer": "Notify the customer",
+      "notifyCustomerHint": "Sends the customer the shipment notification.",
+      "supplierCategoryId": "Supplier category ID",
+      "supplierCategoryName": "Supplier category name"
+    },
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "back": "Back",
+      "remove": "Remove",
+      "send": "Send to supplier",
+      "resend": "Send again",
+      "markConfirmed": "Mark as confirmed",
+      "markShipped": "Mark as shipped",
+      "cancelOrder": "Cancel supplier order"
+    },
+    "deletePrompt": {
+      "title": "Delete {{name}}?",
+      "description": "Its products are unlinked. Its stock location is kept.",
+      "confirm": "Delete"
+    },
+    "cancelPrompt": {
+      "title": "Cancel supplier order?",
+      "description": "Only the supplier order is canceled, not the customer's order.",
+      "confirm": "Cancel supplier order"
+    },
+    "toast": {
+      "saved": "Saved",
+      "deleted": "Deleted",
+      "sent": "Sent to the supplier",
+      "shipped": "Marked as shipped",
+      "saveFailed": "Could not save: {{message}}",
+      "deleteFailed": "Could not delete: {{message}}",
+      "sendFailed": "Could not send: {{message}}",
+      "loadFailed": "Could not load: {{message}}"
+    },
+    "errors": {
+      "nameRequired": "Enter a name",
+      "handle": "Use only lowercase letters, numbers and hyphens",
+      "email": "Enter a valid email",
+      "url": "Enter a valid URL",
+      "amount": "Enter an amount of 0 or more",
+      "supplierRequired": "Choose a supplier",
+      "variantRequired": "Choose a variant",
+      "externalIdRequired": "Enter the supplier reference"
+    }
+  }
+}
