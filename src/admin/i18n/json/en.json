@@ -8,7 +8,7 @@
       "menu": "Suppliers",
       "title": "Suppliers",
       "subtitle": "Suppliers that ship your products straight to your customers.",
-      "search": "Search suppliers",
+      "search": "Search",
       "create": "Create supplier",
       "createHint": "Each supplier gets its own stock location, where its stock is synced.",
       "edit": "Edit supplier",
@@ -29,7 +29,7 @@
     "offers": {
       "title": "Products",
       "subtitle": "Product variants this supplier sells, with their reference and cost.",
-      "search": "Search by reference",
+      "search": "Search",
       "empty": "This supplier does not sell any product yet",
       "noResults": "No products match the search",
       "add": "Add supplier",

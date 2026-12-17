@@ -58,8 +58,8 @@ medusaIntegrationTestRunner({
         const created = await api.post(
           "/admin/suppliers",
           {
-            name: "Hortitec Pro",
-            email: "orders@hortitec.test",
+            name: "Acme",
+            email: "orders@acme.test",
             additional_data: { erp_code: "H1" },
           },
           admin,
@@ -68,11 +68,11 @@ medusaIntegrationTestRunner({
         expect(created.status).toBe(201);
         expect(created.data.supplier).toMatchObject({
           id: expect.stringMatching(/^supp_/),
-          name: "Hortitec Pro",
-          handle: "hortitec-pro",
-          email: "orders@hortitec.test",
+          name: "Acme",
+          handle: "acme",
+          email: "orders@acme.test",
           is_active: true,
-          stock_location: { id: expect.any(String), name: "Hortitec Pro" },
+          stock_location: { id: expect.any(String), name: "Acme" },
         });
         expect(hookCalls).toEqual([
           { hook: "suppliersCreated", additional_data: { erp_code: "H1" } },
@@ -93,7 +93,7 @@ medusaIntegrationTestRunner({
 
         await api.post("/admin/suppliers", { name: "Zeta" }, admin);
 
-        const searched = await api.get("/admin/suppliers?q=hortitec", admin);
+        const searched = await api.get("/admin/suppliers?q=acme", admin);
 
         expect(searched.data.count).toBe(1);
 
@@ -161,7 +161,7 @@ medusaIntegrationTestRunner({
 
         const {
           data: { supplier },
-        } = await api.post("/admin/suppliers", { name: "Hortitec" }, admin);
+        } = await api.post("/admin/suppliers", { name: "Acme" }, admin);
 
         const upserted = await api.post(
           `/admin/suppliers/${supplier.id}/variants`,
@@ -275,7 +275,7 @@ medusaIntegrationTestRunner({
               external_id: "H-100",
               cost_amount: 55,
               is_available: true,
-              supplier: { id: supplier.id, name: "Hortitec" },
+              supplier: { id: supplier.id, name: "Acme" },
               stocked_quantity: 2,
               reserved_quantity: 0,
             },
@@ -309,7 +309,7 @@ medusaIntegrationTestRunner({
         });
         const {
           data: { supplier },
-        } = await api.post("/admin/suppliers", { name: "Hortitec" }, admin);
+        } = await api.post("/admin/suppliers", { name: "Acme" }, admin);
 
         const mapped = await api.post(
           `/admin/product-categories/${category.id}/supplier-categories`,
@@ -330,7 +330,7 @@ medusaIntegrationTestRunner({
         expect(listed.data.supplier_categories).toEqual([
           expect.objectContaining({
             external_id: "123",
-            supplier: expect.objectContaining({ name: "Hortitec" }),
+            supplier: expect.objectContaining({ name: "Acme" }),
           }),
         ]);
 

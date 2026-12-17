@@ -1,5 +1,4 @@
 import { defineRouteConfig } from "@medusajs/admin-sdk";
-import { TruckFast } from "@medusajs/icons";
 import {
   Container,
   createDataTableFilterHelper,
@@ -114,7 +113,8 @@ const SupplierOrdersPage = () => {
 export const config = defineRouteConfig({
   label: "topojsDropshipping.supplierOrders.menu",
   translationNs: "translation",
-  icon: TruckFast,
+  // Under Orders, next to Draft Orders.
+  nested: "/orders",
 });
 
 export default SupplierOrdersPage;

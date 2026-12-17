@@ -139,7 +139,7 @@ medusaIntegrationTestRunner({
           data: { supplier },
         } = await api.post(
           "/admin/suppliers",
-          { name: "Hortitec", email: "orders@hortitec.test" },
+          { name: "Acme", email: "orders@acme.test" },
           admin,
         );
 
@@ -258,7 +258,7 @@ medusaIntegrationTestRunner({
           status: "pending",
           currency_code: "eur",
           location_id: supplier.stock_location.id,
-          supplier: { id: supplier.id, name: "Hortitec" },
+          supplier: { id: supplier.id, name: "Acme" },
           order: { id: order.id, display_id: order.display_id },
           items: [
             expect.objectContaining({
@@ -288,7 +288,7 @@ medusaIntegrationTestRunner({
           .listNotifications({ resource_id: supplierOrder.id });
 
         expect(notification).toMatchObject({
-          to: "orders@hortitec.test",
+          to: "orders@acme-garden.test",
           template: "supplier-order-created",
           channel: "email",
         });

@@ -8,7 +8,7 @@
       "menu": "Proveedores",
       "title": "Proveedores",
       "subtitle": "Proveedores que envían tus productos directamente a tus clientes.",
-      "search": "Buscar proveedores",
+      "search": "Buscar",
       "create": "Crear proveedor",
       "createHint": "Cada proveedor tiene su propia ubicación de stock, donde se sincroniza su stock.",
       "edit": "Editar proveedor",
@@ -29,7 +29,7 @@
     "offers": {
       "title": "Productos",
       "subtitle": "Variantes que vende este proveedor, con su referencia y su coste.",
-      "search": "Buscar por referencia",
+      "search": "Buscar",
       "empty": "Este proveedor aún no vende ningún producto",
       "noResults": "Ningún producto coincide con la búsqueda",
       "add": "Añadir proveedor",
