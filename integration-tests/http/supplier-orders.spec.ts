@@ -288,7 +288,7 @@ medusaIntegrationTestRunner({
           .listNotifications({ resource_id: supplierOrder.id });
 
         expect(notification).toMatchObject({
-          to: "orders@acme-garden.test",
+          to: "orders@acme.test",
           template: "supplier-order-created",
           channel: "email",
         });
