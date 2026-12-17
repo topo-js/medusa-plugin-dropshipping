@@ -1,6 +1,6 @@
 {
   "name": "@topo-js/medusa-plugin-dropshipping",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Multi-supplier dropshipping for Medusa 2: suppliers as stock locations, supplier offers with cost per variant, supplier orders split from each order, admin and workflow hooks.",
   "license": "MIT",
   "author": "TOPO",
