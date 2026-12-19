@@ -78,6 +78,7 @@ export type SupplierOrder = {
   shipped_at: string | null;
   attempts: number;
   error: string | null;
+  next_attempt_at: string | null;
   metadata: Record<string, unknown> | null;
   created_at: string;
   updated_at: string;

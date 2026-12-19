@@ -93,6 +93,7 @@
       "sentAt": "Enviado al proveedor",
       "shippedAt": "Enviado",
       "attempts": "Intentos de envío",
+      "nextAttemptAt": "Próximo envío automático",
       "supplierReference": "Referencia del pedido en el proveedor",
       "trackingNumber": "Número de seguimiento",
       "trackingUrl": "URL de seguimiento",

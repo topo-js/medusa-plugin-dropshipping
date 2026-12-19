@@ -21,7 +21,8 @@
 | `src/links`                | supplier-stock_location, product_variant-supplier_variant, order-supplier_order (read-only), product_category-supplier_category |
 | `src/api`                  | admin routes, validators, middlewares                                                                                           |
 | `src/workflows`            | workflows, steps, utils and hooks (see README)                                                                                  |
-| `src/subscribers`          | `order.placed` → supplier orders; `supplier_order.created` → send to supplier                                                   |
+| `src/subscribers`          | `order.placed` → supplier orders; `supplier_order.created` → send; `supplier_order.failed` → cancel order; `order.canceled`     |
+| `src/jobs`                 | retry failed supplier orders whose `next_attempt_at` has come                                                                   |
 | `src/admin`                | admin routes, widgets, components, i18n (`topojsDropshipping.*`)                                                                |
 | `integration-tests`        | test app, helpers and specs                                                                                                     |
 

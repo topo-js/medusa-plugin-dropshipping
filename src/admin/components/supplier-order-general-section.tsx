@@ -177,6 +177,12 @@ export const SupplierOrderGeneralSection = ({
         title={t("topojsDropshipping.fields.attempts")}
         value={String(supplierOrder.attempts)}
       />
+      {supplierOrder.next_attempt_at && (
+        <SectionRow
+          title={t("topojsDropshipping.fields.nextAttemptAt")}
+          value={formatDate(supplierOrder.next_attempt_at, i18n.language)}
+        />
+      )}
       <SectionRow
         title={t("topojsDropshipping.fields.trackingNumber")}
         value={

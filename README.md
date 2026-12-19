@@ -40,12 +40,15 @@ module.exports = defineConfig({
 npx medusa db:migrate
 ```
 
-| Option              | Default                    | What                                                                                                                        |
-| ------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `template`          | `"supplier-order-created"` | Notification Module template of the email to the supplier                                                                   |
-| `channel`           | `"email"`                  | Notification channel; you need a provider for it (Resend, SendGrid...)                                                      |
-| `notifySuppliers`   | `true`                     | Send each new supplier order to its supplier. Turn it off when you send orders another way, e.g. a supplier API (see below) |
-| `createFulfillment` | `true`                     | Create the Medusa fulfillment and shipment when a supplier order is marked as shipped                                       |
+| Option                   | Default                    | What                                                                                                                      |
+| ------------------------ | -------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `template`               | `"supplier-order-created"` | Notification Module template of the email to the supplier                                                                 |
+| `channel`                | `"email"`                  | Notification channel; you need a provider for it (Resend, SendGrid...)                                                    |
+| `notifySuppliers`        | `true`                     | Send each new supplier order to its supplier by itself (by email, or through its sender). Off: only from the admin        |
+| `createFulfillment`      | `true`                     | Create the Medusa fulfillment and shipment when a supplier order is marked as shipped                                     |
+| `senders`                | `{}`                       | Supplier handle → container key of a `SupplierOrderSender` that sends its orders through its API instead of email (below) |
+| `maxSendAttempts`        | `5`                        | Sends tried before a failed supplier order waits for the admin; transient failures are retried after 5, 10, 20... minutes |
+| `cancelOrderOnRejection` | `false`                    | Cancel the customer order (Medusa cancels or refunds its payment) when a supplier rejects its supplier order for good     |
 
 The email's `data` is `{ supplier_order: { id, currency_code, items: [{ title, sku, external_id, quantity, unit_cost }] }, supplier: { id, name }, order: { id, display_id, shipping_address } }`.
 
@@ -53,13 +56,13 @@ The email's `data` is `{ supplier_order: { id, currency_code, items: [{ title, s
 
 Tables are prefixed with `topojs_`; entity names are not.
 
-| Entity                | What                                                                                                                                                                                                                                                                          |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `supplier`            | `name` (searchable), `handle` (unique), `email`, `is_active`, `metadata`. Linked to one `stock_location`                                                                                                                                                                      |
-| `supplier_variant`    | an offer: `external_id` (unique per supplier), `cost_amount`, `currency_code`, `is_available`, `synced_at`, `metadata`. Linked to one `product_variant` (`product_variant.supplier_variants`)                                                                                 |
-| `supplier_order`      | `order_id`, `status` (`pending`, `sent`, `confirmed`, `shipped`, `failed`, `canceled`), `external_id` (the supplier's reference), `location_id`, tracking, `fulfillment_id`, `sent_at`, `shipped_at`, `attempts`, `error`. Read-only link to `order` (`supplier_order.order`) |
-| `supplier_order_item` | `line_item_id`, `variant_id`, `external_id`, `title`, `sku`, `quantity`, `unit_cost`                                                                                                                                                                                          |
-| `supplier_category`   | `external_id` (unique per supplier), `name`. Linked to one `product_category`                                                                                                                                                                                                 |
+| Entity                | What                                                                                                                                                                                                                                                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `supplier`            | `name` (searchable), `handle` (unique), `email`, `is_active`, `metadata`. Linked to one `stock_location`                                                                                                                                                                                                                                   |
+| `supplier_variant`    | an offer: `external_id` (unique per supplier), `cost_amount`, `currency_code`, `is_available`, `synced_at`, `metadata`. Linked to one `product_variant` (`product_variant.supplier_variants`)                                                                                                                                              |
+| `supplier_order`      | `order_id`, `status` (`pending`, `sent`, `confirmed`, `shipped`, `failed`, `canceled`), `external_id` (the supplier's reference), `location_id`, tracking, `fulfillment_id`, `sent_at`, `shipped_at`, `attempts`, `error`, `next_attempt_at` (when a failed send is retried by itself). Read-only link to `order` (`supplier_order.order`) |
+| `supplier_order_item` | `line_item_id`, `variant_id`, `external_id`, `title`, `sku`, `quantity`, `unit_cost`                                                                                                                                                                                                                                                       |
+| `supplier_category`   | `external_id` (unique per supplier), `name`. Linked to one `product_category`                                                                                                                                                                                                                                                              |
 
 ## API
 
@@ -110,7 +113,9 @@ Exported from `@topo-js/medusa-plugin-dropshipping/workflows`:
 | `upsertSupplierCategoriesWorkflow` | `supplierCategoriesUpserted` | `{ supplier_categories, additional_data }` |
 | `deleteSupplierCategoriesWorkflow` |                              |                                            |
 
-Events: `supplier_order.created`, `supplier_order.sent`, `supplier_order.failed`, `supplier_order.shipped` (data `{ id }`).
+Events: `supplier_order.created`, `supplier_order.sent`, `supplier_order.failed` (`{ id, rejected }`), `supplier_order.shipped` (data `{ id }`).
+
+Also: a job every 5 minutes sends again the failed supplier orders whose `next_attempt_at` has come, and a canceled order cancels its supplier orders that were never sent (those already sent are logged, to cancel with the supplier).
 
 ## Connect a supplier
 
@@ -144,23 +149,33 @@ export const config = { name: "sync-acme-stock", schedule: "0 * * * *" };
 
 Your catalog import creates the products and then calls `upsertSupplierVariantsWorkflow` with `{ supplier_id, supplier_variants: [{ external_id, variant_id, cost_amount }] }`.
 
-To send orders through the supplier's API instead of email, set `notifySuppliers: false` and use the hook:
+To send a supplier's orders through its API instead of email, register a service that implements `SupplierOrderSender` (a module of yours is the simplest way) and map the supplier's handle to it:
 
 ```ts
-// src/workflows/hooks/send-acme-orders.ts
-import { StepResponse } from "@medusajs/framework/workflows-sdk";
-import { createSupplierOrdersWorkflow } from "@topo-js/medusa-plugin-dropshipping/workflows";
+// src/modules/acme/service.ts, registered as { resolve: "./src/modules/acme" } (key "acme")
+import {
+  SupplierOrderRejectedError,
+  type SupplierOrderSender,
+  type SupplierOrderSenderInput,
+} from "@topo-js/medusa-plugin-dropshipping/modules/dropshipping";
 
-createSupplierOrdersWorkflow.hooks.supplierOrdersCreated(
-  async ({ supplier_orders }, { container }) => {
-    // For each supplier order of ACME: POST it to ACME's API, then save its
-    // reference with updateSupplierOrdersWorkflow({ id, status: "sent", external_id }).
-    return new StepResponse(undefined);
-  },
-);
+export default class AcmeModuleService implements SupplierOrderSender {
+  async sendSupplierOrder({ supplier_order, order }: SupplierOrderSenderInput) {
+    // attempts > 0: the last try may have reached ACME; look the order up first.
+    const res = await acme.createOrder(/* supplier_order.items, order.shipping_address */);
+    if (res.outOfStock) {
+      // For good: not retried (and, with cancelOrderOnRejection, the order is canceled).
+      throw new SupplierOrderRejectedError("Out of stock");
+    }
+    return { external_id: res.id };
+  }
+}
+
+// medusa-config.ts
+{ resolve: "@topo-js/medusa-plugin-dropshipping", options: { senders: { acme: "acme" } } }
 ```
 
-A hook runs inside the order's workflow, so a slow or failing supplier API is better handled by a subscriber to `supplier_order.created` that calls the API and then `updateSupplierOrdersWorkflow`.
+Any other error marks the supplier order `failed` and it is retried by itself; the admin's "send again" uses the same sender. Sends are locked per supplier order, so the retry job and the admin never send one twice at once.
 
 ## Extend
 

@@ -11,6 +11,12 @@ import {
 import { createSupplierOrdersWorkflow } from "@topo-js/medusa-plugin-dropshipping/workflows/create-supplier-orders";
 import { shipSupplierOrderWorkflow } from "@topo-js/medusa-plugin-dropshipping/workflows/ship-supplier-order";
 import { syncSupplierInventoryWorkflow } from "@topo-js/medusa-plugin-dropshipping/workflows/sync-supplier-inventory";
+import { sendSupplierOrderWorkflow } from "@topo-js/medusa-plugin-dropshipping/workflows/send-supplier-order";
+import {
+  SupplierOrderRejectedError,
+  type SupplierOrderSender,
+} from "@topo-js/medusa-plugin-dropshipping/modules/dropshipping";
+import { asValue } from "@medusajs/framework/awilix";
 import { createAdminHeaders } from "../helpers/auth";
 
 jest.setTimeout(120 * 1000);
@@ -398,6 +404,8 @@ medusaIntegrationTestRunner({
           status: "failed",
           attempts: 1,
           error: "Supplier No email has no email",
+          // Refused for good: not retried by itself.
+          next_attempt_at: null,
         });
 
         const failed = await api.get(
@@ -408,6 +416,69 @@ medusaIntegrationTestRunner({
         expect(failed.data.supplier_orders.map((o) => o.id)).toEqual([
           supplierOrder.id,
         ]);
+      });
+
+      it("sends through the supplier's sender and retries only transient failures", async () => {
+        const container = getContainer();
+        const outcomes: (() => Promise<{ external_id?: string | null }>)[] = [
+          async () => ({ external_id: "API-1" }),
+          async () => {
+            throw new Error("socket hang up");
+          },
+          async () => {
+            throw new SupplierOrderRejectedError("Out of stock: H-1");
+          },
+        ];
+        const sender: SupplierOrderSender = {
+          sendSupplierOrder: () => outcomes.shift()!(),
+        };
+
+        // The test app maps the "api-supplier" handle to this key.
+        container.register("testSupplierOrderSender", asValue(sender));
+
+        const {
+          data: { supplier },
+        } = await api.post(
+          "/admin/suppliers",
+          { name: "API supplier", handle: "api-supplier" },
+          admin,
+        );
+
+        const supplierOrders = await container
+          .resolve("dropshipping")
+          .createSupplierOrders(
+            [1, 2, 3].map(() => ({
+              order_id: "order_missing",
+              currency_code: "eur",
+              supplier_id: supplier.id,
+            })),
+          );
+
+        const send = async (id: string) => {
+          await sendSupplierOrderWorkflow(container).run({ input: { id } });
+
+          return container.resolve("dropshipping").retrieveSupplierOrder(id);
+        };
+
+        expect(await send(supplierOrders[0].id)).toMatchObject({
+          status: "sent",
+          external_id: "API-1",
+          attempts: 1,
+        });
+
+        const transient = await send(supplierOrders[1].id);
+
+        expect(transient).toMatchObject({
+          status: "failed",
+          error: "socket hang up",
+        });
+        expect(transient.next_attempt_at).toBeInstanceOf(Date);
+
+        expect(await send(supplierOrders[2].id)).toMatchObject({
+          status: "failed",
+          error: "Out of stock: H-1",
+          next_attempt_at: null,
+        });
       });
     });
   },

@@ -28,6 +28,8 @@ const SupplierOrder = model
       // Send attempts and the last error, to retry from the admin.
       attempts: model.number().default(0),
       error: model.text().nullable(),
+      // When a failed send is tried again by itself; null: it waits for the admin.
+      next_attempt_at: model.dateTime().nullable(),
       metadata: model.json().nullable(),
       supplier: model.belongsTo(() => Supplier, { mappedBy: "orders" }),
       items: model.hasMany(() => SupplierOrderItem, {

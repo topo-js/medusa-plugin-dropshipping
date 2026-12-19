@@ -5,6 +5,7 @@ import SupplierOrder from "./models/supplier-order";
 import SupplierOrderItem from "./models/supplier-order-item";
 import SupplierVariant from "./models/supplier-variant";
 import {
+  DEFAULT_MAX_SEND_ATTEMPTS,
   DEFAULT_SUPPLIER_ORDER_CHANNEL,
   DEFAULT_SUPPLIER_ORDER_TEMPLATE,
   type DropshippingModuleOptions,
@@ -33,6 +34,9 @@ class DropshippingModuleService extends MedusaService({
       channel: options.channel || DEFAULT_SUPPLIER_ORDER_CHANNEL,
       notifySuppliers: options.notifySuppliers ?? true,
       createFulfillment: options.createFulfillment ?? true,
+      senders: options.senders ?? {},
+      maxSendAttempts: options.maxSendAttempts ?? DEFAULT_MAX_SEND_ATTEMPTS,
+      cancelOrderOnRejection: options.cancelOrderOnRejection ?? false,
     };
   }
 

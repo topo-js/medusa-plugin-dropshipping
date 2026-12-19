@@ -12,6 +12,8 @@ export const defaultAdminSupplierOrderFields = [
   "shipped_at",
   "attempts",
   "error",
+  "next_attempt_at",
+  "next_attempt_at",
   "metadata",
   "created_at",
   "updated_at",

@@ -29,6 +29,10 @@ module.exports = defineConfig({
     },
   ],
   plugins: [
-    { resolve: "@topo-js/medusa-plugin-dropshipping", options: {} },
+    {
+      resolve: "@topo-js/medusa-plugin-dropshipping",
+      // The specs register a fake sender under this key.
+      options: { senders: { "api-supplier": "testSupplierOrderSender" } },
+    },
   ],
 });

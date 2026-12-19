@@ -93,6 +93,7 @@
       "sentAt": "Sent",
       "shippedAt": "Shipped",
       "attempts": "Send attempts",
+      "nextAttemptAt": "Next automatic send",
       "supplierReference": "Supplier order reference",
       "trackingNumber": "Tracking number",
       "trackingUrl": "Tracking URL",
